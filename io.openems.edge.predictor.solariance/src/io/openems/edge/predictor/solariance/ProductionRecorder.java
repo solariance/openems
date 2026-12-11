@@ -23,8 +23,8 @@ class ProductionRecorder {
 	private final TreeMap<Instant, Long> readings = new TreeMap<>();
 
 	/**
-	 * Records the energy counter, once per quarter hour, at the first reading
-	 * after the boundary.
+	 * Records the energy counter, once per quarter hour, at the first reading after
+	 * the boundary.
 	 *
 	 * @param now    the current time
 	 * @param energy the cumulated production energy in Wh; null if unknown

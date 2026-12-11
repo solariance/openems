@@ -148,10 +148,8 @@ class FakeSolarianceApi {
 	 * @return the answer
 	 */
 	static HttpResponse<String> noForecastYet(int retryAfterSeconds) {
-		return new HttpResponse<>(HttpStatus.NO_CONTENT,
-				Map.of("retry-after", List.of(String.valueOf(retryAfterSeconds)),
-						"X-Solariance-Forecast-Status", List.of("queued")),
-				"");
+		return new HttpResponse<>(HttpStatus.NO_CONTENT, Map.of("retry-after",
+				List.of(String.valueOf(retryAfterSeconds)), "X-Solariance-Forecast-Status", List.of("queued")), "");
 	}
 
 	/**

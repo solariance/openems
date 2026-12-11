@@ -296,8 +296,7 @@ public class PredictorSolarianceImpl extends AbstractPredictor
 				.orElse(null));
 		setValue(this, PredictorSolariance.ChannelId.STATUS_RATE_LIMITED, statuses.contains(Status.RATE_LIMITED));
 		setValue(this, PredictorSolariance.ChannelId.STATUS_SERVER_ERROR, statuses.contains(Status.SERVER_ERROR));
-		setValue(this, PredictorSolariance.ChannelId.STATUS_NO_FORECAST_YET,
-				statuses.contains(Status.NO_FORECAST_YET));
+		setValue(this, PredictorSolariance.ChannelId.STATUS_NO_FORECAST_YET, statuses.contains(Status.NO_FORECAST_YET));
 	}
 
 	private void recordAndUploadProduction() {
@@ -337,7 +336,6 @@ public class PredictorSolarianceImpl extends AbstractPredictor
 		}
 		final var rejection = SolarianceApi.uploadRejection(response.data());
 		setValue(this, PredictorSolariance.ChannelId.STATUS_UPLOAD_FAILED, rejection.isPresent());
-		rejection.ifPresent(reason -> this.logWarn(this.log,
-				"Solariance rejected the measured production: " + reason));
+		rejection.ifPresent(reason -> this.logWarn(this.log, "Solariance rejected the measured production: " + reason));
 	}
 }
